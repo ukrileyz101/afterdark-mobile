@@ -45,7 +45,7 @@ export namespace Theme {
     export const resolveColor = (
         name: string,
         customColors: ThemeColor[],
-        fallback = DefaultColorSchemes.lavenderDark
+        fallback = DefaultColorSchemes.afterDark
     ): ThemeColor =>
         DefaultColorSchemes.schemes.find((scheme) => scheme.name === name) ??
         customColors.find((scheme) => scheme.name === name) ??
@@ -54,9 +54,9 @@ export namespace Theme {
     export const useColorState = create<ColorStateProps>()(
         persist(
             (set, get) => ({
-                useSystemDarkMode: true,
-                colorName: DefaultColorSchemes.lavenderDark.name,
-                darkColorName: DefaultColorSchemes.lavenderDark.name,
+                useSystemDarkMode: false,
+                colorName: DefaultColorSchemes.afterDark.name,
+                darkColorName: DefaultColorSchemes.afterDark.name,
                 lightColorName: DefaultColorSchemes.lavenderLight.name,
                 setColor: (color) => {
                     set({ colorName: color.name })
@@ -117,11 +117,11 @@ export namespace Theme {
                     let darkColorName = get().darkColorName
                     if (removed) {
                         if (removed.name === colorName)
-                            colorName = DefaultColorSchemes.lavenderDark.name
+                            colorName = DefaultColorSchemes.afterDark.name
                         if (removed.name === lightColorName)
                             lightColorName = DefaultColorSchemes.lavenderLight.name
                         if (removed.name === darkColorName)
-                            darkColorName = DefaultColorSchemes.lavenderDark.name
+                            darkColorName = DefaultColorSchemes.afterDark.name
                     }
                     set({
                         customColors: colors,
@@ -144,7 +144,7 @@ export namespace Theme {
                 }),
                 migrate: (persistedState: any, version) => {
                     if (version === 1) {
-                        persistedState.darkColor = DefaultColorSchemes.lavenderDark
+                        persistedState.darkColor = DefaultColorSchemes.afterDark
                         persistedState.lightColor = DefaultColorSchemes.lavenderLight
                         persistedState.useSystemDarkMode = false
                     }
@@ -152,7 +152,7 @@ export namespace Theme {
                         colorName:
                             persistedState.colorName ??
                             persistedState.color?.name ??
-                            DefaultColorSchemes.lavenderDark.name,
+                            DefaultColorSchemes.afterDark.name,
                         lightColorName:
                             persistedState.lightColorName ??
                             persistedState.lightColor?.name ??
@@ -160,7 +160,7 @@ export namespace Theme {
                         darkColorName:
                             persistedState.darkColorName ??
                             persistedState.darkColor?.name ??
-                            DefaultColorSchemes.lavenderDark.name,
+                            DefaultColorSchemes.afterDark.name,
                         customColors:
                             version < 5
                                 ? (persistedState.customColors ?? []).map(parseTheme)
@@ -229,7 +229,7 @@ export namespace Theme {
                 customColors,
                 useSystemDarkMode && systemTheme !== 'dark'
                     ? DefaultColorSchemes.lavenderLight
-                    : DefaultColorSchemes.lavenderDark
+                    : DefaultColorSchemes.afterDark
             )
 
         return useMemo(
