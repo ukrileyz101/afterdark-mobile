@@ -124,6 +124,120 @@ export namespace DefaultColorSchemes {
         },
     }
 
+    export const afterDark: ThemeColor = {
+        version: 2,
+        name: 'AfterDark',
+        mode: 'dark',
+        primary: {
+            _100: '#351525',
+            _200: '#502039',
+            _300: '#70284a',
+            _400: '#96345e',
+            _500: '#c43d78',
+            _600: '#e54b8a',
+            _700: '#ff609f',
+            _800: '#ff90bc',
+            _900: '#ffd5e7',
+        },
+        neutral: {
+            _100: '#100c14',
+            _200: '#211925',
+            _300: '#352637',
+            _400: '#49364b',
+            _500: '#68546a',
+            _600: '#87738a',
+            _700: '#a692a9',
+            _800: '#c4b2c7',
+            _900: '#e0d1e3',
+        },
+        text: {
+            _100: '#f4f4f4',
+            _200: '#e6e6e6',
+            _300: '#c8c8c8',
+            _400: '#aaaaaa',
+            _500: '#8c8c8c',
+            _600: '#6e6e6e',
+            _700: '#505050',
+            _800: '#323232',
+            _900: '#000000',
+        },
+        error: {
+            _100: '#ff8080',
+            _200: '#ee6666',
+            _300: '#d34d4d',
+            _400: '#b83333',
+            _500: '#9c1a1a',
+            _600: '#800000',
+            _700: '#640000',
+            _800: '#480000',
+            _900: '#2c0000',
+        },
+        warning: {
+            _100: '#d4a017',
+            _200: '#d4a017',
+            _300: '#d4a017',
+            _400: '#d4a017',
+            _500: '#d4a017',
+            _600: '#d4a017',
+            _700: '#d4a017',
+            _800: '#d4a017',
+            _900: '#d4a017',
+        },
+        shadow: {
+            color: '#111111',
+            opacity: 1,
+        },
+        chat: {
+            text: '#f4f4f4',
+            metadata: '#aaaaaa',
+            user: {
+                background: '#502039',
+                border: '#70284a',
+            },
+            character: {
+                background: '#211925',
+                border: '#211925',
+            },
+            markdown: {
+                quote: '#e69d17',
+                emphasis: '#aaaaaa',
+                link: '#ff609f',
+                inlineCode: {
+                    background: '#211925',
+                    text: '#f4f4f4',
+                },
+                codeBlock: {
+                    background: '#100c14',
+                    text: '#c8c8c8',
+                    headerBackground: '#352637',
+                    headerText: '#c8c8c8',
+                },
+                blockquote: {
+                    background: '#211925',
+                    text: '#aaaaaa',
+                    border: '#c43d78',
+                },
+                table: {
+                    headerBackground: '#352637',
+                    background: '#211925',
+                    border: '#352637',
+                },
+            },
+            section: {
+                background: '#100c14',
+                headerBackground: '#352637',
+                headerText: '#aaaaaa',
+                border: '#352637',
+            },
+        },
+        context: {
+            system: '#5b9bd5',
+            history: '#c43d78',
+            reserved: '#d4a34b',
+            free: '#352637',
+        },
+    }
+
     export const lavenderLight: ThemeColor = {
         version: 2,
         name: 'Lavender Light',
@@ -694,5 +808,5 @@ export namespace DefaultColorSchemes {
         },
     }
 
-    export const schemes = [lavenderDark, lavenderLight, amoled, navyDark, hotPink, retroGreen]
+    export const schemes = [afterDark, lavenderDark, lavenderLight, amoled, navyDark, hotPink, retroGreen]
 }
