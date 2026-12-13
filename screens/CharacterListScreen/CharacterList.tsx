@@ -1,6 +1,6 @@
 import { usePathname } from 'expo-router'
 import { useMemo, useRef, useState } from 'react'
-import { View } from 'react-native'
+import { Text, View } from 'react-native'
 import Animated, { LinearTransition } from 'react-native-reanimated'
 import { useShallow } from 'zustand/react/shallow'
 
@@ -17,6 +17,8 @@ import { Characters, CharacterCardSummary } from '@lib/state/characters'
 import { useCharacterSortStore } from '@lib/state/characters/sortStore'
 import { TagHider } from '@lib/state/TagHider'
 
+import { Theme } from '@lib/theme/ThemeManager'
+
 import CharacterListHeader from './CharacterListHeader'
 import CharacterListing from './CharacterListing'
 import CharacterNewMenu from './CharacterNewMenu'
@@ -26,6 +28,7 @@ import CharactersSearchEmpty from './CharactersSearchEmpty'
 const PAGE_SIZE = 30
 
 const CharacterList: React.FC = () => {
+    const { color } = Theme.useTheme()
     const navigationPendingRef = useRef(false)
     const { sortBy, sortDirection, tagFilter, textFilter } = useCharacterSortStore(
         useShallow((state) => ({
@@ -110,22 +113,23 @@ const CharacterList: React.FC = () => {
                 )}
             />
 
+            <Text style={{ color: color.text._100, fontSize: 28, fontWeight: '700', marginHorizontal: 16, marginBottom: 8 }}>Discover</Text>
             <CharacterListHeader resultLength={characterList.length} />
             <GuideTarget
                 id="main.characters"
                 style={{ flex: 1 }}
                 layout={LinearTransition.duration(200)}>
                 <Animated.FlatList
-                    itemLayoutAnimation={LinearTransition}
+                    numColumns={2}
+                    columnWrapperStyle={{ gap: 12 }}
                     showsVerticalScrollIndicator={false}
-                    contentContainerStyle={{ rowGap: 16 }}
+                    contentContainerStyle={{ rowGap: 12, paddingHorizontal: 12, paddingBottom: 16 }}
                     data={characterList}
                     keyExtractor={(item) => item.id.toString()}
                     renderItem={({ item }) => (
-                        <CharacterListing
-                            character={item}
-                            navigationPendingRef={navigationPendingRef}
-                        />
+                        <View style={{ flex: 1, maxWidth: '50%' }}>
+                            <CharacterListing character={item} navigationPendingRef={navigationPendingRef} />
+                        </View>
                     )}
                     onEndReachedThreshold={1}
                     onEndReached={() => {
