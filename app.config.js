@@ -3,13 +3,13 @@ const DISTRIBUTION = process.env.EXPO_PUBLIC_DISTRIBUTION === 'googlePlay' ? 'go
 
 module.exports = {
     expo: {
-        name: IS_DEV ? 'ChatterUI (DEV)' : 'ChatterUI',
+        name: IS_DEV ? 'AfterDark AI (DEV)' : 'AfterDark AI',
         newArchEnabled: true,
-        slug: 'ChatterUI',
+        slug: 'afterdark-mobile',
         version: '0.11.0-beta2',
         orientation: 'default',
         icon: './assets/images/icon.png',
-        scheme: 'chatterui',
+        scheme: 'afterdark',
         userInterfaceStyle: 'automatic',
         assetBundlePatterns: ['**/*'],
         ios: {
@@ -19,8 +19,8 @@ module.exports = {
                 tinted: './assets/images/icon.png',
             },
             supportsTablet: true,
-            package: IS_DEV ? 'com.Vali98.ChatterUIDev' : 'com.Vali98.ChatterUI',
-            bundleIdentifier: IS_DEV ? 'com.Vali98.ChatterUIDev' : 'com.Vali98.ChatterUI',
+            package: IS_DEV ? 'com.ukrileyz101.afterdark.dev' : 'com.ukrileyz101.afterdark',
+            bundleIdentifier: IS_DEV ? 'com.ukrileyz101.afterdark.dev' : 'com.ukrileyz101.afterdark',
         },
         android: {
             adaptiveIcon: {
@@ -29,7 +29,7 @@ module.exports = {
                 monochromeImage: './assets/images/adaptive-icon-foreground.png',
                 backgroundColor: '#000',
             },
-            package: IS_DEV ? 'com.Vali98.ChatterUIDev' : 'com.Vali98.ChatterUI',
+            package: IS_DEV ? 'com.ukrileyz101.afterdark.dev' : 'com.ukrileyz101.afterdark',
             userInterfaceStyle: 'dark',
             blockedPermissions:
                 DISTRIBUTION === 'googlePlay' ? ['android.permission.SYSTEM_ALERT_WINDOW'] : [],
@@ -84,18 +84,18 @@ module.exports = {
                     'android:largeHeap': true,
                 },
             ],
-            ['@vali98/react-native-process-text', { label: 'Ask In ChatterUi' }],
+            ['@vali98/react-native-process-text', { label: 'Ask in AfterDark AI' }],
             [
                 'expo-camera',
                 {
-                    cameraPermission: 'Allow ChatterUI to access your camera',
+                    cameraPermission: 'Allow AfterDark AI to access your camera',
                 },
             ],
             ['expo-sqlite', { withSQLiteVecExtension: false }],
             [
                 'expo-image-picker',
                 {
-                    photosPermission: 'ChatterUI requires image permissions for vision models',
+                    photosPermission: 'AfterDark AI requires image permissions for vision models',
                     colors: {
                         cropToolbarColor: '#000000',
                     },
@@ -111,7 +111,7 @@ module.exports = {
                 {
                     enableBackgroundPlayback: true,
                     recordAudioAndroid: true,
-                    microphonePermission: 'Allow ChatterUI to access your microphone',
+                    microphonePermission: 'Allow AfterDark AI to access your microphone',
                 },
             ],
             'expo-localization',
@@ -139,9 +139,6 @@ module.exports = {
             distribution: DISTRIBUTION,
             router: {
                 origin: false,
-            },
-            eas: {
-                projectId: 'd588a96a-5eb0-457a-85bc-e21acfdc60e9',
             },
         },
     },
