@@ -9,7 +9,6 @@ import { AppSettings } from '@lib/constants/appSettings'
 import { Characters, CharacterCardSummary } from '@lib/state/characters'
 import { useCharacterSortStore } from '@lib/state/characters/sortStore'
 import { Theme } from '@lib/theme/ThemeManager'
-import { getFriendlyTimeStamp } from '@lib/utils/Time'
 
 import CharacterActionsMenu from './CharacterActionsMenu'
 import CharacterListingTags from './CharacterListingTags'
@@ -46,16 +45,13 @@ const CharacterListing: React.FC<CharacterListingProps> = ({ character, navigati
                         style={styles.avatar}
                     />
 
-                    <View style={{ flex: 1, paddingLeft: 12 }}>
+                    <View style={{ paddingTop: 10 }}>
                         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                             <Text style={styles.nametag} numberOfLines={2}>
                                 {character.name}
                             </Text>
-                            <Text style={styles.timestamp}>
-                                {getFriendlyTimeStamp(character.last_modified)}
-                            </Text>
                         </View>
-                        <Text numberOfLines={1} ellipsizeMode="tail" style={styles.previewText}>
+                        <Text numberOfLines={2} ellipsizeMode="tail" style={styles.previewText}>
                             {getPreviewText()}
                         </Text>
                     </View>
@@ -81,17 +77,16 @@ const useStyles = () => {
 
     return StyleSheet.create({
         longButtonContainer: {
-            flexDirection: 'row',
-            backgroundColor: color.neutral._100,
+            flexDirection: 'column',
+            backgroundColor: color.neutral._200,
             borderRadius: borderRadius.m,
             flex: 1,
-            paddingVertical: spacing.l,
-            paddingHorizontal: spacing.xl,
+            padding: spacing.m,
         },
 
         avatar: {
-            width: 48,
-            height: 48,
+            width: '100%',
+            aspectRatio: 4 / 5,
             borderRadius: borderRadius.l,
             backgroundColor: color.neutral._200,
             borderColor: color.neutral._200,
@@ -112,7 +107,7 @@ const useStyles = () => {
 
         previewText: {
             marginTop: spacing.s,
-            color: color.text._500,
+            color: color.text._300,
         },
     })
 }
